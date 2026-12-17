@@ -1,0 +1,407 @@
+:root {
+  --bg-dark: #0a0c10;
+  --bg-surface: #11141d;
+  --bg-grid: rgba(255, 255, 255, 0.035);
+  --nav-bg: rgba(16, 19, 26, 0.92);
+  --nav-bg-float: rgba(13, 16, 23, 0.85);
+  --border-dashed: rgba(255, 255, 255, 0.14);
+  --accent-green: #10f28b;
+  --accent-green-hover: #28ff9d;
+  --btn-slate: #262a38;
+  --btn-slate-hover: #32374a;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Top Availability Banner */
+.top-banner {
+  background-color: var(--accent-green);
+  color: #07130d;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  text-align: center;
+  position: relative;
+  z-index: 1031;
+}
+
+.top-banner a {
+  color: #07130d;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Floating Navbar Wrapper */
+.navbar-float-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0;
+  transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-float-wrapper.is-scrolled {
+  padding: 0.75rem 1rem 0;
+}
+
+.greptile-navbar {
+  background-color: var(--nav-bg);
+  border-top: 1px dashed var(--border-dashed);
+  border-bottom: 1px dashed var(--border-dashed);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.navbar-float-wrapper.is-scrolled .greptile-navbar {
+  max-width: 1320px;
+  margin: 0 auto;
+  background-color: var(--nav-bg-float);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 18px 40px -12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(16, 242, 139, 0.08);
+}
+
+/* Corner "+" Crosshair Markers */
+.corner-plus {
+  position: absolute;
+  color: var(--accent-green);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.85;
+}
+.corner-plus.tl {
+  top: -7px;
+  left: 8px;
+}
+.corner-plus.bl {
+  bottom: -6px;
+  left: 8px;
+}
+.corner-plus.tr {
+  top: -7px;
+  right: 8px;
+}
+.corner-plus.br {
+  bottom: -6px;
+  right: 8px;
+}
+
+/* Brand Logo */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand-logo:hover {
+  color: var(--accent-green);
+}
+
+/* Overflow Horizontal Nav with Underline */
+.nav-overflow-container {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-overflow-scroll {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  padding: 0.25rem 0.5rem;
+  max-width: 100%;
+}
+
+.nav-overflow-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-overflow-scroll .nav-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  padding: 0.5rem 0.85rem;
+  position: relative;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nav-overflow-scroll .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.18rem;
+  height: 2px;
+  background-color: var(--accent-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 1px;
+}
+
+.nav-overflow-scroll .nav-link:hover,
+.nav-overflow-scroll .nav-link.active {
+  color: #ffffff;
+}
+
+.nav-overflow-scroll .nav-link:hover::after,
+.nav-overflow-scroll .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.overflow-arrow-btn {
+  background: rgba(16, 19, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--accent-green);
+  width: 26px;
+  height: 26px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-overflow-container.has-overflow .overflow-arrow-btn {
+  display: inline-flex;
+}
+
+/* Interlocking Polygon CTA Buttons */
+.cta-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-hex-slate {
+  background-color: var(--btn-slate);
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.56rem 1.35rem 0.56rem 1.25rem;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    10px 0%,
+    100% 0%,
+    calc(100% - 10px) 50%,
+    100% 100%,
+    10px 100%,
+    0% 50%
+  );
+  transition: background-color 0.2s ease;
+  margin-right: -6px;
+  cursor: pointer;
+}
+
+.btn-hex-slate:hover {
+  background-color: var(--btn-slate-hover);
+  color: #ffffff;
+}
+
+.btn-hex-green {
+  background-color: var(--accent-green);
+  color: #07130d;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.56rem 1.4rem;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 10px) 0%,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    0% 100%,
+    10px 50%
+  );
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-hex-green:hover {
+  background-color: var(--accent-green-hover);
+  color: #050d09;
+}
+
+.navbar-toggler {
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  padding: 0.35rem 0.55rem;
+}
+
+/* Architectural Portfolio Cards & Sections */
+.arch-box {
+  background-color: rgba(17, 20, 29, 0.82);
+  border: 1px dashed var(--border-dashed);
+  position: relative;
+  padding: 1.75rem;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.arch-box:hover {
+  border-color: rgba(16, 242, 139, 0.45);
+}
+
+.section-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.hero-title span {
+  color: var(--accent-green);
+}
+
+.tech-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.28rem 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d1d5db;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.filter-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #9ca3af;
+  padding: 0.4rem 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--accent-green);
+  color: #07130d;
+  background-color: var(--accent-green);
+  font-weight: 600;
+}
+
+.project-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.timeline-item {
+  border-left: 1px dashed rgba(16, 242, 139, 0.4);
+  padding-left: 1.5rem;
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  background-color: var(--accent-green);
+  border: 2px solid var(--bg-dark);
+}
+
+.form-control-dark {
+  background-color: #0b0e14;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: #f3f4f6;
+  border-radius: 3px;
+}
+
+.form-control-dark:focus {
+  background-color: #0b0e14;
+  border-color: var(--accent-green);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(16, 242, 139, 0.15);
+}
+
+@media (max-width: 991.98px) {
+  .nav-overflow-container {
+    margin: 0.75rem 0;
+    justify-content: flex-start;
+  }
+  .cta-group {
+    margin-top: 0.5rem;
+  }
+}
