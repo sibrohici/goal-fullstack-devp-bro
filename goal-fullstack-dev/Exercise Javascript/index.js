@@ -49,3 +49,30 @@ function bmiCalculator(weight, height) {
   var bmi = (weight / height) * height;
   return math.round(bmi);
 }
+
+// exercise 7 bmi if else
+function bmiCalculator(weight, height) {
+  var bmi = weight / (height * height);
+  var interpretasi = "";
+  if (bmi < 18.5) {
+    interpretasi = "Your BMI is " + bmi + ", so you are underweight.";
+  } else if (bmi >= 18.5 && bmi <= 24.9) {
+    interpretasi = "Your BMI is " + bmi + ", so you have a normal weight.";
+  } else if (bmi > 24.9) {
+    interpretasi = "Your BMI is " + bmi + ", so you are overweight.";
+  }
+  return interpretasi;
+}
+
+// exersice 8 kalender kabisat
+function isLeap(year) {
+  if (year % 400 == 0) {
+    return "Leap year.";
+  } else if (year % 100 == 0 && year % 400 !== 0) {
+    return "Not leap year.";
+  } else if (year % 4 == 0 && year % 100 !== 0) {
+    return "Leap year.";
+  } else {
+    return "Not leap year.";
+  }
+}
