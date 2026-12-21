@@ -76,3 +76,36 @@ function isLeap(year) {
     return "Not leap year.";
   }
 }
+
+const interpretasi =
+  year % 400 == 0
+    ? "Leap year"
+    : year % 100 == 0
+      ? "Not leap year."
+      : year % 4 == 0
+        ? "Leap year."
+        : "Not leap year";
+
+// exercise array fizzbuzz kelipatan 3, 5  dan 3,5
+var output = [];
+var count = 1;
+function fizzBuzz() {
+  if (count % 3 === 0 && count % 5 === 0) {
+    output.push("FizzBuzz");
+  } else if (count % 3 === 0) {
+    output.push("Fizz");
+  } else if (count % 5 === 0) {
+    output.push("Buzz");
+  } else {
+    output.push(count);
+  }
+  count++;
+  console.log(output);
+}
+
+// exercise who's buying this food
+function whosPaying(names) {
+  var random = Math.floor(Math.random() * names.length);
+  var select = names[random];
+  return select + " is going to buy lunch today!";
+}
