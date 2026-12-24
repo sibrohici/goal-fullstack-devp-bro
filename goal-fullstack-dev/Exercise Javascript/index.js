@@ -109,3 +109,35 @@ function whosPaying(names) {
   var select = names[random];
   return select + " is going to buy lunch today!";
 }
+
+// exercise while control statements
+
+function beer() {
+  var bootles = 99;
+  var text = "";
+  while (bootles > 0) {
+    var sisa = bootles - 1;
+    text +=
+      bootles +
+      " bootles of beer on the wall," +
+      bootles +
+      " bootles of beer. Take 1 down, pass it around, " +
+      sisa +
+      "bootles of beer on the wall.\n";
+
+    bootles--;
+  }
+  return text;
+}
+
+// backtik
+function beer() {
+  let bottles = 99;
+  let text = "";
+
+  while (bottles > 0) {
+    text += `${bottles} bottles of beer on the wall,${bottles} bottles of beer. Take 1 down, pass it around, ${bottles - 1} bottles of beer on the wall.\n`;
+    bottles--;
+  }
+  return text;
+}
