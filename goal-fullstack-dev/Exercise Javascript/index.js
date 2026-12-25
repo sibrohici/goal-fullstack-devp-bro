@@ -141,3 +141,26 @@ function beer() {
   }
   return text;
 }
+
+// exercise fibonacci
+
+function fibonacciGenerator(n) {
+  let container = [];
+
+  if (n === 0) {
+    container = [];
+  } else if (n === 1) {
+    container = [0];
+  } else if (n === 2) {
+    container = [0, 1];
+  } else {
+    container = [0, 1];
+
+    for (var i = 2; i < n; i++) {
+      var nextNumber =
+        container[container.length - 1] + container[container.length - 2];
+      container.push(nextNumber);
+    }
+  }
+  return container;
+}
